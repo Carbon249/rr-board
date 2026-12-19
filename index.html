@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D0F16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Regions KPIs">
+<title>Regions KPIs</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --iron:#0D0F16; --steel:#1A1F2E; --steel2:#2C3347; --rust:#C84B20; --rust2:#E85A28; --amber:#F0A500;
+  --smoke:#8A9BB0; --fog:#C4CDD8; --ink:#F5F2EE; --rule:#2C3347;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+  --good:#0aac23; --warn:#F0A500; --bad:#eb6263;
+  --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:Barlow,Calibri,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--iron);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(72px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0;font-weight:700}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px 10px;border-bottom:3px solid var(--rust);position:sticky;top:0;background:var(--iron);z-index:5}
+header .mark{width:40px;height:40px;border-radius:8px;display:block;flex:none}
+header h1{font-size:24px;line-height:1}
+header h1 span{color:var(--rust2)}
+header .upd{margin-left:auto;text-align:right;color:var(--smoke);font-size:12px;line-height:1.3}
+header .upd b{color:var(--fog);font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:5px;vertical-align:middle}
+.dot.old{background:var(--warn)}
+main{max-width:1180px;margin:0 auto;padding:14px 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--steel);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--smoke);font-family:var(--disp);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 4px 12px;border-top:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-top-color:var(--rust)}
+@media(min-width:900px){
+  body{padding-bottom:20px}
+  nav{position:static;max-width:1180px;margin:10px auto 0;background:none;border:0;gap:8px;padding:0 12px}
+  nav button{flex:none;padding:8px 18px;border:1px solid var(--rule);border-radius:999px}
+  nav button[aria-selected=true]{background:var(--rust);border-color:var(--rust)}
+}
+section{display:none} section.on{display:block}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--steel);border:1px solid var(--rule);border-radius:12px;padding:14px 14px 12px;min-width:0}
+.card h3{font-size:13px;color:var(--smoke);letter-spacing:.14em;margin-bottom:8px}
+.sec{font-size:20px;margin:22px 2px 10px;padding-left:10px;border-left:4px solid var(--rust)}
+.sec small{font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--smoke);margin-left:8px}
+.big{font-family:var(--disp);font-weight:800;font-size:54px;line-height:1;letter-spacing:.01em}
+.big small{font-size:22px;font-weight:600;color:var(--smoke);margin-left:6px}
+.sub{color:var(--smoke);font-size:13px;margin-top:4px}
+.tile .big{font-size:44px}
+.tile{border-top:4px solid var(--c,var(--rust))}
+.meter{height:10px;border-radius:5px;background:var(--steel2);margin:10px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--c)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--c);color:var(--ink);white-space:nowrap}
+.pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;color:var(--smoke);font-weight:500;border-bottom:1px solid var(--rule);padding:6px 6px;font-size:12px}
+td{border-bottom:1px solid var(--rule);padding:7px 6px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle;background:var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--fog);margin:2px 0 8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--smoke);font-size:11px}
+svg .v{fill:var(--ink);font-weight:600;font-size:12px}
+svg .g{stroke:var(--rule);stroke-width:1}
+svg [data-tip]{cursor:pointer}
+.bar-row{display:grid;grid-template-columns:84px 1fr 44px;align-items:center;gap:8px;margin:7px 0;font-size:13.5px}
+.bar-row .track{height:16px;border-radius:4px;background:var(--steel2);overflow:hidden}
+.bar-row .track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c)}
+.note{color:var(--smoke);font-size:12.5px;margin-top:8px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.list li:last-child{border-bottom:0}
+.list small{color:var(--smoke);display:block}
+#tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--steel2);color:var(--ink);font-size:12.5px;padding:6px 9px;border-radius:7px;max-width:240px;z-index:20;display:none;white-space:pre-line}
+#lock{position:fixed;inset:0;background:var(--iron);display:none;place-items:center;z-index:30;padding:24px}
+#lock form{width:min(340px,100%);text-align:center}
+#lock .mark{width:72px;height:72px;border-radius:14px;display:block;margin:0 auto 16px}
+#lock input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:10px;border:1px solid var(--steel2);background:var(--steel);color:var(--ink);text-align:center;margin:16px 0 10px}
+#lock button{width:100%;font-family:var(--disp);font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px;border:0;border-radius:10px;background:var(--rust);color:#fff;cursor:pointer}
+#lock p{color:var(--smoke);font-size:13px;min-height:20px}
+.empty{color:var(--smoke);padding:10px 0;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <img class="mark" src="icon-192.png" alt="">
+  <h1>Regions <span>KPIs</span></h1>
+  <div class="upd" id="upd">Loading</div>
+</header>
+<nav role="tablist">
+  <button role="tab" data-t="score" aria-selected="true">Scoreboard</button>
+  <button role="tab" data-t="ops" aria-selected="false">Operations</button>
+  <button role="tab" data-t="mpc" aria-selected="false">MPC</button>
+</nav>
+<main>
+  <section id="score" class="on"></section>
+  <section id="ops"></section>
+  <section id="mpc"></section>
+</main>
+<div id="tip"></div>
+<div id="lock"><form id="lockf">
+  <img class="mark" src="icon-192.png" alt="">
+  <h2>Regions KPIs</h2>
+  <input id="pass" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode">
+  <button>Open</button>
+  <p id="lockmsg"></p>
+</form></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n = x => x == null ? '–' : Number(x).toLocaleString('en-US', { maximumFractionDigits: 1 });
+const NY = 'America/New_York';
+const md = s => { const d = new Date(String(s).length === 10 ? s + 'T12:00:00Z' : s); return new Intl.DateTimeFormat('en-US', { timeZone: String(s).length === 10 ? 'UTC' : NY, month: 'numeric', day: 'numeric' }).format(d); };
+const dow = s => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short' }).format(new Date(s + 'T12:00:00Z'));
+const clock = s => new Intl.DateTimeFormat('en-US', { timeZone: NY, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(s)) + ' ET';
+const PCOL = { Kathy: 'var(--s1)', Emma: 'var(--s2)', Vitoria: 'var(--s3)', Luana: 'var(--s4)', Renan: 'var(--s5)', Ren: 'var(--s6)', Other: 'var(--smoke)' };
+const pc = p => PCOL[p] || 'var(--smoke)';
+
+// ---------- unlock ----------
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const toB64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+async function keyFromPass(pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, 256));
+}
+async function open(box, raw) {
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+let BOX = null, DATA = null;
+async function fetchBox() { const r = await fetch('data.enc?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('data ' + r.status); return r.json(); }
+async function load(pass) {
+  BOX = await fetchBox();
+  let raw = null;
+  if (pass) raw = await keyFromPass(pass, b64(BOX.salt), BOX.iter);
+  else { const k = localStorage.getItem('rk'); if (k) raw = b64(k); }
+  if (!raw) throw new Error('locked');
+  DATA = await open(BOX, raw);
+  localStorage.setItem('rk', toB64(raw));
+  $('#lock').style.display = 'none';
+  render();
+}
+async function start() {
+  const hp = new URLSearchParams(location.hash.slice(1)), hk = hp.get('k');   // first-open link: the passcode rides in the part of the address that is never sent to the server
+  if (hp.get('t')) document.querySelector('nav button[data-t="' + hp.get('t') + '"]')?.click();
+  if (hk) history.replaceState(null, '', location.pathname);
+  try { await load(hk || undefined); }
+  catch (e) { if (DATA) return; localStorage.removeItem('rk'); $('#lock').style.display = 'grid'; if (String(e.message).startsWith('data')) $('#lockmsg').textContent = 'Data is not available yet.'; }
+}
+$('#lockf').addEventListener('submit', async ev => {
+  ev.preventDefault(); $('#lockmsg').textContent = 'Opening';
+  try { await load($('#pass').value.trim()); $('#pass').value = ''; $('#lockmsg').textContent = ''; }
+  catch (e) { $('#lockmsg').textContent = String(e.message).startsWith('data') ? 'Data is not available yet.' : 'Wrong passcode.'; }
+});
+setInterval(() => { if (!document.hidden && DATA) load().catch(() => {}); }, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && DATA) load().catch(() => {}); });
+
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+  localStorage.setItem('tab', b.dataset.t); window.scrollTo(0, 0);
+}));
+{ const t = localStorage.getItem('tab'); const b = t && document.querySelector(`nav button[data-t="${t}"]`); if (b) b.click(); }
+
+// ---------- tooltip ----------
+const tip = $('#tip');
+const showTip = (t, x, y) => { tip.textContent = t; tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, x - w / 2)) + 'px'; tip.style.top = Math.max(6, y - h - 12) + 'px'; };
+document.addEventListener('pointermove', e => { const m = e.target.closest?.('[data-tip]'); if (m) showTip(m.dataset.tip, e.clientX, e.clientY); else tip.style.display = 'none'; });
+document.addEventListener('pointerdown', e => { const m = e.target.closest?.('[data-tip]'); if (m) showTip(m.dataset.tip, e.clientX, e.clientY); else tip.style.display = 'none'; });
+
+// ---------- chart pieces ----------
+const status = (v, t) => { if (!t) return null; const p = v / t; return p >= 1 ? { c: 'var(--good)', l: 'At goal' } : p >= 0.7 ? { c: 'var(--warn)', l: 'Close' } : { c: 'var(--bad)', l: 'Behind' }; };
+// vertical bars: items [{label, v, tip, c} | {label, parts:[{v,c,name}]}]; optional goal line
+function vbars(items, { h = 150, goal = null, color = 'var(--s1)' } = {}) {
+  const w = 520, l = 30, r = 8, t = 16, b = 22, tot = it => it.parts ? it.parts.reduce((a, p) => a + p.v, 0) : it.v;
+  const mx = Math.max(1, goal || 0, ...items.map(tot)) * 1.12, bw = Math.min(46, (w - l - r) / items.length - 8), step = (w - l - r) / items.length;
+  const Y = v => t + (h - t - b) * (1 - v / mx);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img">`;
+  [0, mx / 1.12].forEach(v => { s += `<line class="g" x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end">${n(Math.round(v))}</text>`; });
+  items.forEach((it, i) => {
+    const x = l + i * step + (step - bw) / 2, total = tot(it);
+    if (it.parts) { let acc = 0; it.parts.forEach(p => { if (!p.v) return; const y1 = Y(acc + p.v), y0 = Y(acc); s += `<rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(1, y0 - y1 - 2)}" rx="3" fill="${p.c}" data-tip="${esc(it.tip || it.label)}\n${esc(p.name)}: ${n(p.v)}"/>`; acc += p.v; }); }
+    else if (total) s += `<rect x="${x}" y="${Y(total)}" width="${bw}" height="${Math.max(2, Y(0) - Y(total))}" rx="4" fill="${it.c || color}" data-tip="${esc(it.tip || it.label)}: ${n(total)}"/>`;
+    s += `<text class="v" x="${x + bw / 2}" y="${Y(total) - 5}" text-anchor="middle">${n(total)}</text><text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle">${esc(it.label)}</text>`;
+  });
+  if (goal) s += `<line x1="${l}" x2="${w - r}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4"/><text x="${l + 4}" y="${Y(goal) - 5}" style="fill:var(--amber)">goal ${n(goal)} a week</text>`;
+  return s + '</svg>';
+}
+const hbar = (label, v, mx, c, tipText, right) => `<div class="bar-row" data-tip="${esc(tipText || label + ': ' + n(v))}"><span>${label}</span><span class="track"><i style="width:${mx ? Math.max(v ? 2 : 0, 100 * v / mx) : 0}%;--c:${c}"></i></span><b class="num">${right ?? n(v)}</b></div>`;
+const sw = p => `<span class="sw" style="--c:${pc(p)}"></span>`;
+const tile = (label, value, sub, c) => `<div class="card tile" style="--c:${c || 'var(--rust)'}"><h3>${esc(label)}</h3><div class="big">${value}</div><div class="sub">${sub || ''}</div></div>`;
+
+// ---------- render ----------
+function render() {
+  const d = DATA, age = (Date.now() - Date.parse(d.at)) / 60000;
+  $('#upd').innerHTML = `<span class="dot ${age > 900 ? 'old' : ''}"></span><b>Updated ${esc(clock(d.at))}</b><br>${age > 900 ? 'Data is ' + (age > 120 ? Math.round(age / 60) + ' h' : Math.round(age) + ' min') + ' old' : ''}${age > 900 && d.next ? '<br>' : ''}${d.next ? (Date.parse(d.next) > Date.now() ? 'Next update ' + esc(clock(d.next)) : 'Next update due now') : ''}`;
+  renderScore(d.pcr); renderOps(d.ops); renderMpc(d.mpc, d.mpcLast);
+}
+const stamp = x => x ? `<small>updated ${esc(clock(x.at))}</small>` : '';
+
+function renderScore(p) {
+  if (!p) { $('#score').innerHTML = '<p class="empty">Scoreboard data is not available.</p>'; return; }
+  let h = `<h2 class="sec">Last 4 weeks against goal ${stamp(p)}</h2><div class="grid tiles">`;
+  for (const m of p.metrics) {
+    if (!m.tracked) { h += tile(m.label, '–<small>of ' + n(m.target4) + '</small>', 'Not recorded in PCR today', 'var(--steel2)'); continue; }
+    const st = status(m.four, m.target4), wk = m.targetWeek;
+    h += tile(m.label, n(m.four) + (m.target4 ? `<small>of ${n(m.target4)}</small>` : ''),
+      `${st ? `<span style="color:${st.c}">&#9679;</span> ${st.l} · ${Math.round(100 * m.four / m.target4)}% of goal<br>` : 'No goal set<br>'}This week ${n(m.week)}${wk ? ' of ' + n(wk) : ''}`, st ? st.c : 'var(--smoke)');
+  }
+  h += `</div><h2 class="sec">By person <small>last 4 weeks (this week)</small></h2><div class="card scroll"><table><thead><tr><th>Person</th>${p.metrics.filter(m => m.tracked).map(m => `<th class="num">${esc(m.short)}</th>`).join('')}</tr></thead><tbody>`;
+  const tracked = p.metrics.filter(m => m.tracked), names = [...new Set(tracked.flatMap(m => m.people.map(x => x.p)))];
+  for (const nm of names) h += `<tr><td>${sw(nm)}${esc(nm)}</td>${tracked.map(m => { const x = m.people.find(q => q.p === nm) || { four: 0, week: 0 }; return `<td class="num"><b>${n(x.four)}</b> <span style="color:var(--smoke)">(${n(x.week)})</span></td>`; }).join('')}</tr>`;
+  h += `<tr><td><b>Team</b></td>${tracked.map(m => `<td class="num"><b>${n(m.four)}</b> <span style="color:var(--smoke)">(${n(m.week)})</span></td>`).join('')}</tr></tbody></table></div>`;
+  h += `<h2 class="sec">Week by week <small>team, last 8 weeks</small></h2><div class="grid two">`;
+  for (const m of tracked) h += `<div class="card"><h3>${esc(m.label)}</h3>${vbars(m.weekly.map(w => ({ label: md(w.w), v: w.n, tip: 'Week of ' + md(w.w) })), { goal: m.targetWeek, color: 'var(--s1)' })}</div>`;
+  h += `</div><h2 class="sec">Who did what <small>last 4 weeks</small></h2><div class="grid two">`;
+  for (const m of tracked) {
+    const mx = Math.max(1, ...m.people.map(x => x.four));
+    h += `<div class="card"><h3>${esc(m.label)}</h3>${m.people.map(x => hbar(sw(x.p) + esc(x.p), x.four, mx, pc(x.p), `${x.p}: ${x.four} in 4 weeks, ${x.week} this week`)).join('')}
+      ${m.recent.length ? `<ul class="list" style="margin-top:8px">${m.recent.slice(0, 5).map(e => `<li>${esc(e.name)}<small>${md(e.day)} · ${esc(e.who)}${e.job ? ' · ' + esc(e.job) : ''}</small></li>`).join('')}</ul>` : ''}</div>`;
+  }
+  h += `</div><p class="note">Source: PCR pipeline stages and positions. Conversations are 11 RP stages, submittals are SUBMITTED stages, first interviews are first interview stages, job orders are positions posted (sourcing copies left out). Goals are the four-week team goals.</p>`;
+  $('#score').innerHTML = h;
+}
+
+function renderOps(o) {
+  if (!o) { $('#ops').innerHTML = '<p class="empty">Operations data is not available.</p>'; return; }
+  const dlt = o.approvedWeek - o.approvedPrev;
+  let h = `<h2 class="sec">Week of ${md(o.weekStart)} ${stamp(o)}</h2><div class="grid tiles">
+    ${tile('Approved this week', n(o.approvedWeek), `${dlt >= 0 ? '+' : ''}${dlt} vs last week (${o.approvedPrev})`, 'var(--s3)')}
+    ${tile('Assigned this week', n(o.assignedWeek), 'new tasks from the huddles', 'var(--s1)')}
+    ${tile('Completion', n(o.completion) + '<small>%</small>', `${n(o.approvedAll)} of ${n(o.liveAll)} approved`, 'var(--s4)')}
+    ${tile('Open tasks', n(o.openAll), `${o.staleCount} older than 14 days`, o.staleCount ? 'var(--bad)' : 'var(--good)')}
+  </div><div class="grid two" style="margin-top:12px">`;
+  const mxA = Math.max(1, ...o.per.map(x => x.approvedWeek));
+  h += `<div class="card"><h3>Approved this week, by contractor</h3>${o.per.map(x => hbar(sw(x.p) + esc(x.p), x.approvedWeek, mxA, pc(x.p), `${x.p}: ${x.approvedWeek} approved this week, ${x.approvedPrev} last week`)).join('')}</div>`;
+  h += `<div class="card"><h3>Approvals by day</h3>${vbars(o.daily.filter(x => ![0, 6].includes(new Date(x.d + 'T12:00:00Z').getUTCDay()) || x.n).slice(-10).map(x => ({ label: dow(x.d).slice(0, 2) + ' ' + md(x.d), v: x.n, tip: dow(x.d) + ' ' + md(x.d), c: x.d >= o.weekStart ? 'var(--s3)' : 'var(--steel2)' })), {})}<div class="legend"><span><span class="sw" style="--c:var(--s3)"></span>this week</span><span><span class="sw" style="--c:var(--steel2)"></span>last week</span></div></div>`;
+  h += `</div><h2 class="sec">By contractor</h2><div class="card scroll"><table><thead><tr><th>Contractor</th><th class="num">Assigned</th><th class="num">Approved</th><th class="num">Completion</th><th class="num">Days to done</th><th class="num">Say/do</th><th class="num">Open</th></tr></thead><tbody>
+    ${o.per.map(x => `<tr><td>${sw(x.p)}${esc(x.p)}</td><td class="num">${n(x.assignedWeek)}</td><td class="num">${n(x.approvedWeek)}</td><td class="num">${x.completion == null ? '–' : x.completion + '%'}</td><td class="num">${x.daysToDone == null ? '–' : x.daysToDone.toFixed(1)}</td><td class="num">${x.sayDo == null ? '–' : x.sayDo + '%'}</td><td class="num">${n(x.open)}</td></tr>`).join('')}</tbody></table>
+    <p class="note">Assigned and approved are this week. Completion is approved over assigned, month to date. Say/do is the share finished within the week assigned.</p></div>`;
+  const pr = o.projects.filter(x => x.s !== 'Internal / no project').slice(0, 9), mxP = Math.max(1, ...pr.map(x => x.approved + x.open));
+  h += `<div class="grid two" style="margin-top:12px"><div class="card"><h3>By project, month to date</h3><div class="legend"><span><span class="sw" style="--c:var(--s3)"></span>approved</span><span><span class="sw" style="--c:var(--s4)"></span>open</span></div>
+    ${pr.map(x => `<div class="bar-row" data-tip="${esc(x.s)}\napproved ${x.approved}, open ${x.open}, tasks ${x.tasks}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.s)}</span><span class="track" style="display:flex;gap:2px;background:none"><i style="width:${100 * x.approved / mxP}%;--c:var(--s3);border-radius:4px"></i><i style="width:${100 * x.open / mxP}%;--c:var(--s4);border-radius:4px"></i></span><b class="num">${n(x.approved)}</b></div>`).join('')}</div>`;
+  h += `<div class="card"><h3>Milestones approved this week</h3>${o.milestones.map(m => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--rule)"><span>${esc(m.label)}</span><b style="font-family:var(--disp);font-size:26px">${n(m.n)}</b></div>`).join('')}<p class="note">${n(o.declines)} tasks declined, month to date.</p></div></div>`;
+  h += `<h2 class="sec">Open longer than 14 days <small>${o.staleCount}</small></h2><div class="card">${o.stale.length ? `<ul class="list">${o.stale.map(r => `<li>${sw(r.who)}${esc(r.task)}<small>${esc(r.who)} · ${esc(r.project)} · week of ${md(r.week)} · ${esc(r.status)}</small></li>`).join('')}</ul>` : '<p class="empty">None.</p>'}</div>
+    <p class="note">Source: the Task Board, ${n(o.rows)} work orders. Same rules as the Weekly Operations Report.</p>`;
+  $('#ops').innerHTML = h;
+}
+
+function mpcBlock(m, title) {
+  const ok = m.tot.sent - m.tot.bounced, br = m.tot.sent ? (100 * m.tot.bounced / m.tot.sent).toFixed(1) : '0.0';
+  let h = `<h2 class="sec">${title} <small>${esc(clock(m.start))} to ${esc(clock(m.end))}</small></h2><div class="grid tiles">
+    ${tile('Emails sent', n(m.tot.sent), `${n(m.tA.sent)} MPC automation · ${n(m.tK.sent)} Kathy MPC`, 'var(--s1)')}
+    ${tile('Not bounced', n(ok), `${m.tot.sent ? (100 * ok / m.tot.sent).toFixed(1) : '0.0'}% delivered`, 'var(--good)')}
+    ${tile('Bounced', n(m.tot.bounced), `${br}% bounce rate${m.tot.restricted ? ' · ' + n(m.tot.restricted) + ' mailbox restricted' : ''}`, m.tot.bounced / Math.max(1, m.tot.sent) > 0.05 ? 'var(--bad)' : 'var(--warn)')}
+    ${tile('Responses', n(m.responders ?? new Set((m.resp || []).map(r => r.from || r.name)).size), `${n(m.autos?.length ?? m.autos ?? 0)} auto-replies not counted`, 'var(--s5)')}
+  </div>`;
+  const days = m.rows.filter(r => r.sent || ![0, 6].includes(new Date(r.k + 'T12:00:00Z').getUTCDay()));
+  if (m.tot.sent) h += `<div class="grid two" style="margin-top:12px"><div class="card"><h3>Sent by day</h3><div class="legend"><span><span class="sw" style="--c:var(--s1)"></span>MPC automation</span><span><span class="sw" style="--c:var(--s2)"></span>Kathy MPC</span></div>${vbars(days.map(r => ({ label: dow(r.k).slice(0, 2) + ' ' + md(r.k), tip: dow(r.k) + ' ' + md(r.k), parts: [{ v: r.auto, c: 'var(--s1)', name: 'MPC automation' }, { v: r.kathy, c: 'var(--s2)', name: 'Kathy MPC' }] })))}</div>
+    <div class="card"><h3>Bounces by day</h3>${vbars(days.map(r => ({ label: dow(r.k).slice(0, 2) + ' ' + md(r.k), v: r.bounced, tip: dow(r.k) + ' ' + md(r.k) + ' bounced' })), { color: 'var(--bad)' })}</div></div>`;
+  if (m.camps?.length) h += `<div class="card scroll" style="margin-top:12px"><h3>By campaign</h3><table><thead><tr><th>Campaign</th><th>Lane</th><th class="num">Sent</th><th class="num">Bounced</th><th class="num">Rate</th></tr></thead><tbody>${m.camps.slice(0, 12).map(c => `<tr><td>${esc(c.camp || '(no name)')}</td><td>${esc(c.lane)}</td><td class="num">${n(c.sent)}</td><td class="num">${n(c.bounced)}</td><td class="num">${c.sent ? (100 * c.bounced / c.sent).toFixed(1) : '0.0'}%</td></tr>`).join('')}</tbody></table></div>`;
+  h += `<div class="card" style="margin-top:12px"><h3>Responses</h3>${m.resp?.length ? `<ul class="list">${m.resp.map(r => `<li><b>${esc(r.name)}</b><small>${esc(clock(r.at))} · ${esc(r.subject)}</small>${esc(String(r.text || '').slice(0, 200))}</li>`).join('')}</ul>` : '<p class="empty">None in this window.</p>'}</div>`;
+  return h;
+}
+function renderMpc(m, last) {
+  if (!m) { $('#mpc').innerHTML = '<p class="empty">MPC data is not available.</p>'; return; }
+  let h = `<h2 class="sec">Since the first send ${stamp(m)}</h2><div class="grid tiles">
+    ${tile('Emails sent to date', n(m.allTime.sent), 'since ' + md(m.allTime.first), 'var(--s1)')}
+    ${tile('People reached', n(m.allTime.reached), 'unique addresses', 'var(--s3)')}
+    ${tile('Sent this week', n(m.tot.sent), 'week runs Friday 3:50 PM to Friday', 'var(--s2)')}
+  </div><div class="card" style="margin-top:12px"><h3>Sent per week, last 8 weeks</h3><div class="legend"><span><span class="sw" style="--c:var(--s1)"></span>MPC automation</span><span><span class="sw" style="--c:var(--s2)"></span>Kathy MPC</span></div>
+    ${vbars(m.trend.map(t => ({ label: md(t.start), tip: 'Week from ' + md(t.start), parts: [{ v: t.auto, c: 'var(--s1)', name: 'MPC automation' }, { v: t.kathy, c: 'var(--s2)', name: 'Kathy MPC' }] })), { h: 170 })}</div>`;
+  h += mpcBlock(m, 'This week');
+  if (last) h += mpcBlock(last, 'Last week');
+  h += `<p class="note">Source: the MPC send history and prospect workbooks and the bounce notices and replies in the mailbox. Same rules as the weekly MPC results report.</p>`;
+  $('#mpc').innerHTML = h;
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+start();
+</script>
+</body>
+</html>
